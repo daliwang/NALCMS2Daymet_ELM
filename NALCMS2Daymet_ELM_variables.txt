@@ -1,0 +1,69 @@
+        dimensions:
+        lsmlon = 720 ;
+        lsmlat = 360 ;
+        nglcec = 10 ;
+        nglcecp1 = 11 ;
+        numurbl = 3 ;
+        nlevurb = 5 ;
+        numrad = 2 ;
+        nchar = 256 ;
+        nlevsoi = 10 ;
+        time = UNLIMITED ; // (12 currently)
+        lsmpft = 17 ;
+        natpft = 17 ;
+        nlevslp = 11 ;
+        lon = 7814 ;
+        lat = 8075 ;
+
+
+        Variables
+        double lon(lon) ;
+                lon:units = "degree" ;
+                lon:long_name = "x coordinate of projection" ;
+                lon:standard_name = "x_project_coordinate" ;
+        double lat(lat) ;
+                lat:units = "degree" ;
+                lat:long_name = "y coordinate of projection" ;
+                lat:standard_name = "projection_y_coordinate" ;
+        int gridID(lat, lon) ;
+                gridID:long_name = "gridId in the NA domain" ;
+                gridID:decription = "start from #0 at the upper left corner of the domain, covering all land and ocean gridcells" ;
+        double AREA(lat, lon) ;
+                AREA:_FillValue = NaN ;
+                AREA:long_name = "area" ;
+                AREA:units = "km^2" ;
+        double LONGXY(lat, lon) ;
+                LONGXY:_FillValue = NaN ;
+                LONGXY:long_name = "longitude" ;
+                LONGXY:units = "degrees east" ;
+        double LATIXY(lat, lon) ;
+                LATIXY:_FillValue = NaN ;
+                LATIXY:long_name = "latitude" ;
+                LATIXY:units = "degrees north" ;
+        int natpft(natpft) ;
+                natpft:long_name = "indices of natural PFTs" ;
+                natpft:units = "index" ;
+        double LANDFRAC (lat, lon)
+                LANDFRAC:_FillValue = NaN ;
+                LANDFRAC:long_name = "land fraction from nalcms dataset" ;
+                LANDFRAC:units = "unitless" ;                
+        double PCT_NATVEG(lat, lon) ;
+                PCT_NATVEG:_FillValue = NaN ;
+                PCT_NATVEG:long_name = "total percent natural vegetation landunit" ;
+                PCT_NATVEG:units = "unitless" ;
+        double PCT_NAT_PFT(natpft, lat, lon) ;
+                PCT_NAT_PFT:_FillValue = NaN ;
+                PCT_NAT_PFT:long_name = "percent plant functional type on the natural veg landunit (% of landunit)" ;
+                PCT_NAT_PFT:units = "unitless" ;
+        double PCT_LAKE(lat, lon) ;
+                PCT_LAKE:_FillValue = NaN ;
+                PCT_LAKE:long_name = "percent lake" ;
+                PCT_LAKE:units = "unitless" ;
+        double PCT_GLACIER(lat, lon) ;
+                PCT_GLACIER:_FillValue = NaN ;
+                PCT_GLACIER:long_name = "percent glacier" ;
+                PCT_GLACIER:units = "unitless" ;
+        double PCT_URBAN(numurbl, lat, lon) ;
+                PCT_URBAN:_FillValue = NaN ;
+                PCT_URBAN:long_name = "percent urban for each density type" ;
+                PCT_URBAN:units = "unitless" ;
