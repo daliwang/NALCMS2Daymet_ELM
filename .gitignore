@@ -1,0 +1,3 @@
+# Local surfdata templates and large NetCDF outputs (not for version control)
+/dataProduct/
+*.nc

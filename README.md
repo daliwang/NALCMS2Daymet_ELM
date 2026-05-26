@@ -11,6 +11,7 @@ The repository includes supporting methods write-ups in `methods_nadaymet.tex` a
 ### Repository layout
 - `NADaymet/entire_domain/`: per-class extraction and counting for the full domain.
 - `NADaymet/ELM_PFTs/`: utilities for combining PFT NetCDFs and exporting products to GeoTIFF.
+- `NADaymet/dataProduct_DOI/`: surfdata assembly, open-water mask correction, and final NetCDF build scripts for the released product (`c260524.nc`).
 - `nalcms2daymet_script/`: variants of per-class extraction for small/large runs.
 
 ### Requirements
@@ -81,6 +82,23 @@ python NADaymet/ELM_PFTs/export_percentages_to_tif.py
 
 ```bash
 python NADaymet/ELM_PFTs/export_avgtemp_to_tif.py
+```
+
+8) Split tropical evergreen (NALCMS class 3) at 18 °C MTCO into PFT4/PFT5 before combining counts:
+
+```bash
+python NADaymet/ELM_PFTs/split_tropical_evergreen_18C.py --threshold-c 18
+```
+
+See `NADaymet/ELM_PFTs/README_split_landtype3_to_pft4_pft5.md` for the full rebuild sequence.
+
+9) Build the stamped surfdata product (after PFT and land-unit percentages are ready):
+
+```bash
+# See NADaymet/dataProduct_DOI/README_VegMapLandUnit_Rebuild.md and
+# NADaymet/dataProduct_DOI/README_NA_Mask_Open_Water_Fix.md for c260524 workflow.
+python NADaymet/dataProduct_DOI/crop_align_merge.py ...
+python NADaymet/dataProduct_DOI/build_vegmap_surfdata_from_combined.py ...
 ```
 
 ### Notes and tips
